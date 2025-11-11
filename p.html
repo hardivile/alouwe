@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visite 360° Dorée ✨</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(ellipse at center, #1a1a1a 0%, #000000 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: white;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ffda44;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      text-shadow: 0 0 15px rgba(255, 218, 68, 0.6);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255, 218, 68, 0.4); }
+      to { text-shadow: 0 0 20px rgba(255, 218, 68, 0.8); }
+    }
+
+    #panorama {
+      width: 90vw;
+      max-width: 1400px;
+      height: 65vh;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(255, 218, 68, 0.3),
+                  0 0 80px rgba(255, 218, 68, 0.1);
+      position: relative;
+    }
+
+    .controls {
+      margin-top: 25px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f4c430 0%, #ffda44 50%, #f4c430 100%);
+      color: #1a1a1a;
+      border: 2px solid rgba(255, 218, 68, 0.3);
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 4px 15px rgba(255, 218, 68, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+.btn-gold:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px #ffda44;
+    }
+
+    .btn-gold:active {
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    .btn-gold span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .scene-info {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 12px 20px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 218, 68, 0.3);
+      color: #ffda44;
+      font-weight: 600;
+      z-index: 100;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    @media (max-width: 768px) {
+      #panorama {
+        height: 50vh;
+      }
+      
+      .btn-gold {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>✨ Visite Virtuelle 360° ✨</h1>
+
+  <div id="panorama">
+    <div class="scene-info" id="sceneTitle">Chargement...</div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-gold" onclick="goToScene('livingRoom')">
+      <span> Salon Moderne</span>
+    </button>
+    <button class="btn-gold" onclick="goToScene('bedroom')">
+      <span>🛏️ Chambre</span>
+    </button>
+    <button class="btn-gold" onclick="goToScene('office')">
+      <span> Dehors</span>
+    </button>
+  </div>
+
+  <script>
+    let viewer;
+    
+    // Initialisation du viewer avec des images 360° réelles
+    viewer = pannellum.viewer('panorama', {
+      default: {
+        firstScene: "livingRoom",
+        sceneFadeDuration: 1200,
+        autoLoad: true,
+        autoRotate: -2,
+        compass: true,
+        mouseZoom: true,
+        showControls: true
+      },
+      scenes: {
+        livingRoom: {
+          title: "Salon Moderne",
+          type: "equirectangular",
+          panorama: "https://pannellum.org/images/alma.jpg",
+          pitch: 0,
+          yaw: 180,
+          hfov: 110,
+          hotSpots: [
+            {
+              pitch: -8,
+              yaw: 120,
+              type: "scene",
+              text: "→ Aller à la Chambre 🛏️",
+              sceneId: "bedroom",
+              targetYaw: 180,
+              targetPitch: 0
+            },
+            {
+              pitch: -5,
+              yaw: -60,
+              type: "info",
+              text: "Salon spacieux avec vue panoramique",
+              URL: "javascript:void(0)"
+            }
+          ]
+        },
+        bedroom: {
+          title: "Chambre Élégante",
+          type: "equirectangular",
+          panorama: "https://pannellum.org/images/jfk.jpg",
+          pitch: 0,
+          yaw: 90,
+          hfov: 110,
+          hotSpots: [
+            {
+              pitch: -10,
+              yaw: 270,
+              type: "scene",
+              text: "→ Aller Dehors ",
+              sceneId: "office",
+              targetYaw: 0,
+              targetPitch: 0
+            },
+            {
+              pitch: -8,
+              yaw: 90,
+              type: "scene",
+              text: "← Retour au Salon 🛋️",
+              sceneId: "livingRoom",
+              targetYaw: 180,
+              targetPitch: 0
+            },
+            {
+              pitch: 5,
+              yaw: 180,
+              type: "info",
+              text: "Chambre confortable et lumineuse",
+              URL: "javascript:void(0)"
+            }
+          ]
+        },
+        office: {
+          title: "Bureau Professionnel",
+          type: "equirectangular",
+          panorama: "https://pannellum.org/images/bma-0.jpg",
+          pitch: -5,
+          yaw: 0,
+          hfov: 110,
+          hotSpots: [
+            {
+              pitch: -12,
+              yaw: 180,
+              type: "scene",
+              text: "← Retour à la Chambre 🛏️",
+              sceneId: "bedroom",
+              targetYaw: 90,
+              targetPitch: 0
+            },
+            {
+              pitch: -8,
+              yaw: 90,
+              type: "scene",
+              text: "← Retour au Salon 🛋️",
+              sceneId: "livingRoom",
+              targetYaw: 180,
+              targetPitch: 0
+            },
+            {
+              pitch: 0,
+              yaw: 0,
+              type: "info",
+              text: "Espace de travail inspirant",
+              URL: "javascript:void(0)"
+            }
+          ]
+        }
+      }
+    });
+
+    // Mise à jour du titre de la scène
+    viewer.on('scenechange', function(sceneId) {
+      const sceneTitles = {
+        livingRoom: "Desgn",
+        bedroom: "🛏️ Chambre Élégante",
+        office: "Dehors"
+      };
+      document.getElementById('sceneTitle').textContent = sceneTitles[sceneId] || sceneId;
+    });
+
+    // Fonction pour changer de scène
+    function goToScene(sceneName) {
+      viewer.loadScene(sceneName);
+    }
+
+    // Afficher le titre initial
+    document.getElementById('sceneTitle').textContent = "Desgn";
+  </script>
+
+</body>
+</html>

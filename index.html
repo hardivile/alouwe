@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet" />
+    <title>ALOUWE - Location de Maisons et Appartements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            color: #333 !important;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem !important;
+        }
+
+        .nav-link:hover {
+            color: #ffc107 !important;
+        }
+
+        /* Hero Section avec image background */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(255, 193, 7, 0.3), rgba(251, 140, 0, 0.4)),
+                        url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=1600') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+            transition: all 0.3s;
+        }
+
+        .btn-warning:hover {
+            background: #ffb300;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 193, 7, 0.6);
+        }
+
+        /* Section Suggestions */
+        .destinations {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .section-title .line {
+            width: 80px;
+            height: 4px;
+            background: #ffc107;
+            margin: 0 auto;
+        }
+
+        .destination-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 30px;
+            background: white;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(255, 193, 7, 0.3);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .destination-card .card-body {
+            padding: 25px;
+        }
+
+        .destination-card h5 {
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .destination-card .price {
+            color: #ffc107;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* Section Types de logements */
+        .logements {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .logement-item {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .logement-item:hover {
+            background: #fff8e1;
+            transform: translateY(-5px);
+        }
+
+        .logement-item i {
+            font-size: 4rem;
+            color: #ffc107;
+            margin-bottom: 20px;
+        }
+
+        .logement-item h4 {
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        /* Section Expériences */
+        .experiences {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+            color: white;
+        }
+
+        .experience-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .experience-card:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        .experience-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 3px solid white;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        footer h5 {
+            color: #ffc107;
+            margin-bottom: 20px;
+        }
+
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        footer a:hover {
+            color: #ffc107;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-warning fw-bold" href="./index.html">
+                <i class="fas fa-home me-2"></i>ALOUWE
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#accueil">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#destinations">Suggestions de destination</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#logements">Types de logements</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#experiences">Expériences</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-warning ms-2" href="#contact">Connexion</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <h1>Trouvez Votre Logement Idéal</h1>
+            <p>Des maisons et appartements exceptionnels pour tous vos besoins</p>
+            <a href="#destinations" class="btn btn-warning btn-lg">
+                <i class="fas fa-search me-2"></i>Explorer
+            </a>
+        </div>
+    </section>
+
+    <!-- Suggestions de destination -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Destinations Populaires</h2>
+                <div class="line"></div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600" alt="Appartement Centre-ville">
+                        <div class="card-body">
+                            <h5>Appartement Centre-ville</h5>
+                            <p><i class="fas fa-map-marker-alt text-warning me-2"></i>Paris, France</p>
+                            <p class="text-muted">Studio moderne avec vue panoramique</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">850€/mois</span>
+                                <a href="./types.html" class="btn btn-warning btn-sm">Voir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600" alt="Villa moderne">
+                        <div class="card-body">
+                            <h5>Villa avec Jardin</h5>
+                            <p><i class="fas fa-map-marker-alt text-warning me-2"></i>Lyon, France</p>
+                            <p class="text-muted">Maison familiale spacieuse</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">1,500€/mois</span>
+                                <a href="./types.html" class="btn btn-warning btn-sm">Voir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600" alt="Loft">
+                        <div class="card-body">
+                            <h5>Loft Industriel</h5>
+                            <p><i class="fas fa-map-marker-alt text-warning me-2"></i>Marseille, France</p>
+                            <p class="text-muted">Design unique et contemporain</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="price">1,200€/mois</span>
+                                <a href="./types.html" class="btn btn-warning btn-sm">Voir plus</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types de logements -->
+    <section class="logements" id="logements">
+        <div class="container">
+            <div class="section-title">
+                <h2>Types de Logements</h2>
+                <div class="line"></div>
+            </div>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="logement-item">
+                        <i class="fas fa-building"></i>
+                        <h4>Appartements</h4>
+                        <p>Studios, F2, F3 et plus</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="logement-item">
+                        <i class="fas fa-home"></i>
+                        <h4>Maisons</h4>
+                        <p>Villas et pavillons</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="logement-item">
+                        <i class="fas fa-warehouse"></i>
+                        <h4>Lofts</h4>
+                        <p>Espaces atypiques</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="logement-item">
+                        <i class="fas fa-hotel"></i>
+                        <h4>Duplex</h4>
+                        <p>Sur deux niveaux</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expériences -->
+    <section class="experiences" id="experiences">
+        <div class="container">
+            <div class="section-title">
+                <h2 class="text-white">Ce Que Disent Nos Clients</h2>
+                <div class="line bg-white"></div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="experience-card">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="Client">
+                        <h5>Marie Dubois</h5>
+                        <p>"Service exceptionnel ! J'ai trouvé mon appartement idéal en quelques jours."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="experience-card">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="Client">
+                        <h5>Pierre Martin</h5>
+                        <p>"Équipe professionnelle et à l'écoute. Je recommande vivement ALOUWE."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="experience-card">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="Client">
+                        <h5>Sophie Laurent</h5>
+                        <p>"Large choix de logements de qualité. Processus simple et transparent."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-home me-2"></i>ALOUWE</h5>
+                    <p>Votre partenaire de confiance pour trouver le logement parfait.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Liens Rapides</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#logements">Logements</a></li>
+                        <li><a href="#experiences">Témoignages</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact</h5>
+                    <p><i class="fas fa-envelope me-2"></i>contact@alouwe.com</p>
+                    <p><i class="fas fa-phone me-2"></i>+33 1 23 45 67 89</p>
+                    <div class="mt-3">
+                        <a href="#" class="me-3"><i class="fab fa-facebook fa-2x"></i></a>
+                        <a href="#" class="me-3"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#"><i class="fab fa-twitter fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="bg-light my-4">
+            <div class="text-center">
+                <p>&copy; 2025 ALOUWE. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

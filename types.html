@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Types de Logements - ALOUWE</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Roboto", sans-serif;
+        overflow-x: hidden;
+        background: #f8f9fa;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-brand {
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+      }
+
+      .nav-link {
+        color: #333 !important;
+        font-weight: 500;
+        transition: color 0.3s;
+        padding: 0.5rem 1rem !important;
+      }
+
+      .nav-link:hover {
+        color: #ffc107 !important;
+      }
+
+      /* Header Hero */
+      .page-header {
+        background: linear-gradient(
+            rgba(255, 193, 7, 0.85),
+            rgba(251, 140, 0, 0.85)
+          ),
+          url("https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1600")
+            center/cover;
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        margin-top: 56px;
+      }
+
+      .page-header h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .page-header p {
+        font-size: 1.2rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      /* Filtres */
+      .filters {
+        background: white;
+        padding: 30px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        margin-bottom: 50px;
+      }
+
+      .filter-btn {
+        margin: 5px;
+        padding: 10px 25px;
+        border: 2px solid #ffc107;
+        background: white;
+        color: #333;
+        border-radius: 25px;
+        transition: all 0.3s;
+        font-weight: 500;
+      }
+
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: #ffc107;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+      }
+
+      /* Types de logements - Cards */
+      .logement-section {
+        padding: 50px 0;
+      }
+
+      .logement-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+        transition: all 0.4s;
+        margin-bottom: 40px;
+        height: 100%;
+      }
+
+      .logement-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 15px 40px rgba(255, 193, 7, 0.3);
+      }
+
+      .logement-image {
+        position: relative;
+        height: 280px;
+        overflow: hidden;
+      }
+
+      .logement-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .logement-card:hover .logement-image img {
+        transform: scale(1.1);
+      }
+
+      .logement-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #ffc107;
+        color: white;
+        padding: 8px 20px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      .logement-content {
+        padding: 30px;
+      }
+
+      .logement-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 15px;
+      }
+
+      .logement-description {
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+
+      .logement-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+      }
+
+      .feature-item {
+        display: flex;
+        align-items: center;
+        color: #555;
+        font-size: 0.95rem;
+      }
+
+      .feature-item i {
+        color: #ffc107;
+        margin-right: 8px;
+        font-size: 1.1rem;
+      }
+
+      .logement-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        border-top: 1px solid #eee;
+      }
+
+      .price-range {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #ffc107;
+      }
+
+      .btn-discover {
+        background: #ffc107;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-discover:hover {
+        background: #ffb300;
+        transform: scale(1.05);
+        box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+      }
+
+      /* Stats Section */
+      .stats-section {
+        background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+        padding: 80px 0;
+        color: white;
+        margin: 80px 0;
+      }
+
+      .stat-item {
+        text-align: center;
+        padding: 30px;
+      }
+
+      .stat-number {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        background: white;
+        padding: 80px 0;
+        text-align: center;
+      }
+
+      .cta-section h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 20px;
+      }
+
+      .cta-section p {
+        color: #666;
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+      }
+
+      /* Footer */
+      footer {
+        background: #333;
+        color: white;
+        padding: 40px 0 20px;
+      }
+
+      footer h5 {
+        color: #ffc107;
+        margin-bottom: 20px;
+      }
+
+      footer a {
+        color: #ccc;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      footer a:hover {
+        color: #ffc107;
+      }
+
+      @media (max-width: 768px) {
+        .page-header h1 {
+          font-size: 2rem;
+        }
+
+        .stat-number {
+          font-size: 2.5rem;
+        }
+
+        .logement-title {
+          font-size: 1.4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+      <div class="container">
+        <a class="navbar-brand text-warning fw-bold" href="./index.html">
+          <i class="fas fa-home me-2"></i>ALOUWE
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="./index.html">Accueil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#destinations">Destinations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="#">Types de logements</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#experiences">Expériences</a>
+            </li>
+            <li class="nav-item">
+              <a class="btn btn-outline-warning ms-2" href="#contact"
+                >Connexion</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1><i class="fas fa-building me-3"></i>Types de Logements</h1>
+        <p>Découvrez notre sélection variée pour tous vos besoins</p>
+      </div>
+    </section>
+    <!-- Modal Panoramique 3D -->
+    <div
+      class="modal fade"
+      id="panoramaModal"
+      tabindex="-1"
+      aria-labelledby="panoramaModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="panoramaModalLabel">
+              Vue panoramique 3D du logement
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-0" style="height: 70vh">
+            <div id="panorama"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filtres -->
+    <section class="filters">
+      <div class="container">
+        <div class="text-center">
+          <button class="filter-btn active" data-filter="all">
+            <i class="fas fa-th me-2"></i>Tous
+          </button>
+          <button class="filter-btn" data-filter="studio">
+            <i class="fas fa-door-open me-2"></i>Studios
+          </button>
+          <button class="filter-btn" data-filter="appartement">
+            <i class="fas fa-building me-2"></i>Appartements
+          </button>
+          <button class="filter-btn" data-filter="maison">
+            <i class="fas fa-home me-2"></i>Maisons
+          </button>
+          <button class="filter-btn" data-filter="luxe">
+            <i class="fas fa-crown me-2"></i>Luxe
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logements Section -->
+    <section class="logement-section">
+      <div class="container">
+        <!-- Studio -->
+        <div class="row">
+          <div class="col-lg-6 mb-4">
+            <div class="logement-card logement-studio">
+              <div class="logement-image">
+                <img
+                  src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"
+                  alt="Studio"
+                />
+                <div class="logement-badge">STUDIO</div>
+              </div>
+              <div class="logement-content">
+                <h3 class="logement-title">Studio Cosy</h3>
+                <p class="logement-description">
+                  Parfait pour les étudiants et jeunes professionnels. Espaces
+                  optimisés et fonctionnels dans des quartiers dynamiques avec
+                  tous les commerces à proximité.
+                </p>
+                <div class="logement-features">
+                  <div class="feature-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>20-30 m²</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-couch"></i>
+                    <span>Meublé</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-wifi"></i>
+                    <span>Internet inclus</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-subway"></i>
+                    <span>Proche métro</span>
+                  </div>
+                </div>
+                <div class="logement-footer">
+                  <div class="price-range">450€ - 750€/mois</div>
+                  <a
+                    class="btn-discover"
+                    href="./p.html"
+                    role="button"
+                    aria-label="Voir la visite panoramique"
+                  >
+                    <i class="fas fa-search me-2"></i>Découvrir
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appartement F2 -->
+          <div class="col-lg-6 mb-4">
+            <div class="logement-card logement-appartement">
+              <div class="logement-image">
+                <img
+                  src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800"
+                  alt="Appartement F2"
+                />
+                <div class="logement-badge">F2 / T2</div>
+              </div>
+              <div class="logement-content">
+                <h3 class="logement-title">Appartement 2 Pièces</h3>
+                <p class="logement-description">
+                  Idéal pour couples ou colocataires. Une chambre séparée, salon
+                  spacieux avec cuisine équipée. Balcon avec vue dégagée et
+                  parking disponible.
+                </p>
+                <div class="logement-features">
+                  <div class="feature-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>40-55 m²</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-bed"></i>
+                    <span>1 chambre</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-door-open"></i>
+                    <span>Balcon</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-car"></i>
+                    <span>Parking</span>
+                  </div>
+                </div>
+                <div class="logement-footer">
+                  <div class="price-range">700€ - 1,100€/mois</div>
+                  <a
+                    class="btn-discover"
+                    href="./p.html"
+                    role="button"
+                    aria-label="Voir la visite panoramique"
+                  >
+                    <i class="fas fa-search me-2"></i>Découvrir
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appartement F3 -->
+          <div class="col-lg-6 mb-4">
+            <div class="logement-card logement-appartement">
+              <div class="logement-image">
+                <img
+                  src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"
+                  alt="Appartement F3"
+                />
+                <div class="logement-badge">F3 / T3</div>
+              </div>
+              <div class="logement-content">
+                <h3 class="logement-title">Appartement Familial</h3>
+                <p class="logement-description">
+                  Parfait pour petites familles. Deux chambres, grand séjour
+                  lumineux, cuisine moderne et salle de bain rénovée. Proche
+                  écoles et parcs.
+                </p>
+                <div class="logement-features">
+                  <div class="feature-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>60-75 m²</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-bed"></i>
+                    <span>2 chambres</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-child"></i>
+                    <span>Proche écoles</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-tree"></i>
+                    <span>Espaces verts</span>
+                  </div>
+                </div>
+                <div class="logement-footer">
+                  <div class="price-range">950€ - 1,500€/mois</div>
+                  <a
+                    class="btn-discover"
+                    href="./p.html"
+                    role="button"
+                    aria-label="Voir la visite panoramique"
+                  >
+                    <i class="fas fa-search me-2"></i>Découvrir
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Maison -->
+          <div class="col-lg-6 mb-4">
+            <div class="logement-card logement-maison">
+              <div class="logement-image">
+                <img
+                  src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800"
+                  alt="Maison"
+                />
+                <div class="logement-badge">MAISON</div>
+              </div>
+              <div class="logement-content">
+                <h3 class="logement-title">Maison avec Jardin</h3>
+                <p class="logement-description">
+                  Pour familles recherchant espace et tranquillité. Jardin
+                  privatif, garage, plusieurs chambres et pièces de vie
+                  spacieuses. Quartier résidentiel calme.
+                </p>
+                <div class="logement-features">
+                  <div class="feature-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>100-150 m²</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-bed"></i>
+                    <span>3-4 chambres</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-tree"></i>
+                    <span>Jardin privé</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-warehouse"></i>
+                    <span>Garage</span>
+                  </div>
+                </div>
+                <div class="logement-footer">
+                  <div class="price-range">1,300€ - 2,200€/mois</div>
+                  <a
+                    class="btn-discover"
+                    href="./p.html"
+                    role="button"
+                    aria-label="Voir la visite panoramique"
+                  >
+                    <i class="fas fa-search me-2"></i>Découvrir
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Loft -->
+          <div class="col-lg-6 mb-4">
+            <div class="logement-card logement-loft">
+              <div class="logement-image">
+                <img
+                  src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800"
+                  alt="Loft"
+                />
+                <div class="logement-badge">LOFT</div>
+              </div>
+              <div class="logement-content">
+                <h3 class="logement-title">Loft Industriel</h3>
+                <p class="logement-description">
+                  Espaces atypiques au design unique. Hauts plafonds, poutres
+                  apparentes, grandes baies vitrées. Pour amateurs de décoration
+                  contemporaine et d'authenticité.
+                </p>
+                <div class="logement-features">
+                  <div class="feature-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>70-120 m²</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Hauts plafonds</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-city"></i>
+                    <span>Centre-ville</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-palette"></i>
+                    <span>Design unique</span>
+                  </div>
+                </div>
+                <div class="logement-footer">
+                  <div class="price-range">1,100€ - 1,900€/mois</div>
+                  <a
+                    class="btn-discover"
+                    href="./p.html"
+                    role="button"
+                    aria-label="Voir la visite panoramique"
+                  >
+                    <i class="fas fa-search me-2"></i>Découvrir
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Duplex/Penthouse -->
+          <div class="col-lg-6 mb-4">
+            <div class="logement-card logement-luxe">
+              <div class="logement-image">
+                <img
+                  src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800"
+                  alt="Duplex"
+                />
+                <div class="logement-badge">LUXE</div>
+              </div>
+              <div class="logement-content">
+                <h3 class="logement-title">Duplex & Penthouse</h3>
+                <p class="logement-description">
+                  Prestations haut de gamme. Terrasse panoramique, finitions
+                  luxueuses, équipements premium. Vue imprenable et emplacement
+                  privilégié dans les meilleurs quartiers.
+                </p>
+                <div class="logement-features">
+                  <div class="feature-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>120-200 m²</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-crown"></i>
+                    <span>Standing</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-umbrella-beach"></i>
+                    <span>Terrasse</span>
+                  </div>
+                  <div class="feature-item">
+                    <i class="fas fa-concierge-bell"></i>
+                    <span>Conciergerie</span>
+                  </div>
+                </div>
+                <div class="logement-footer">
+                  <div class="price-range">2,000€ - 4,500€/mois</div>
+                  <a
+                    class="btn-discover"
+                    href="./p.html"
+                    role="button"
+                    aria-label="Voir la visite panoramique"
+                  >
+                    <i class="fas fa-search me-2"></i>Découvrir
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="stat-item">
+              <div class="stat-number">2,500+</div>
+              <div class="stat-label">Logements disponibles</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-item">
+              <div class="stat-number">98%</div>
+              <div class="stat-label">Clients satisfaits</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-item">
+              <div class="stat-number">50+</div>
+              <div class="stat-label">Villes couvertes</div>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="stat-item">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Support client</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Prêt à trouver votre logement idéal ?</h2>
+        <p>
+          Notre équipe d'experts est là pour vous accompagner dans votre
+          recherche
+        </p>
+        <a href="#contact" class="btn btn-warning btn-lg px-5 py-3">
+          <i class="fas fa-phone-alt me-2"></i>Contactez-nous
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4">
+            <h5><i class="fas fa-home me-2"></i>ALOUWE</h5>
+            <p>
+              Votre partenaire de confiance pour trouver le logement parfait.
+            </p>
+          </div>
+          <div class="col-md-4">
+            <h5>Liens Rapides</h5>
+            <ul class="list-unstyled">
+              <li><a href="./index.html">Accueil</a></li>
+              <li><a href="#destinations">Destinations</a></li>
+              <li><a href="#">Types de logements</a></li>
+              <li><a href="#experiences">Témoignages</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4">
+            <h5>Contact</h5>
+            <p><i class="fas fa-envelope me-2"></i>contact@alouwe.com</p>
+            <p><i class="fas fa-phone me-2"></i>+33 1 23 45 67 89</p>
+            <div class="mt-3">
+              <a href="#" class="me-3"><i class="fab fa-facebook fa-2x"></i></a>
+              <a href="#" class="me-3"
+                ><i class="fab fa-instagram fa-2x"></i
+              ></a>
+              <a href="#"><i class="fab fa-twitter fa-2x"></i></a>
+            </div>
+          </div>
+        </div>
+        <hr class="bg-light my-4" />
+        <div class="text-center">
+          <p>&copy; 2025 ALOUWE. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+    <!-- Modal Panoramique 3D -->
+    <div
+      class="modal fade"
+      id="panoramaModal"
+      tabindex="-1"
+      aria-labelledby="panoramaModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="panoramaModalLabel">
+              Vue panoramique 3D du logement
+            </h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-0" style="height: 70vh; min-height: 400px">
+            <iframe
+              src="https://my.matterport.com/show/?m=5t4TgQJkQ6r"
+              width="100%"
+              height="100%"
+              style="border: 0; display: block; min-height: 400px"
+              allowfullscreen
+              allow="xr-spatial-tracking"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Filtres interactifs
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const logementCards = document.querySelectorAll(".logement-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+
+          // Animation simple de feedback
+          this.style.transform = "scale(0.95)";
+          setTimeout(() => {
+            this.style.transform = "scale(1)";
+          }, 100);
+
+          // Filtrage des logements
+          const filter = this.getAttribute("data-filter");
+          logementCards.forEach((card) => {
+            if (filter === "all") {
+              card.style.display = "";
+            } else {
+              // On affiche si la classe correspond au filtre
+              card.style.display = card.classList.contains("logement-" + filter)
+                ? ""
+                : "none";
+            }
+          });
+        });
+      });
+
+      // Modal panoramique 3D au clic sur Découvrir
+
+      // Smooth scroll
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
